@@ -655,6 +655,97 @@ export type Database = {
           },
         ]
       }
+      coin_purchases: {
+        Row: {
+          coins_amount: number
+          created_at: string | null
+          currency: string
+          fiat_amount: number
+          id: string
+          payment_id: string | null
+          payment_method: string | null
+          payment_provider: string | null
+          status: string | null
+          user_id: string
+        }
+        Insert: {
+          coins_amount: number
+          created_at?: string | null
+          currency?: string
+          fiat_amount: number
+          id?: string
+          payment_id?: string | null
+          payment_method?: string | null
+          payment_provider?: string | null
+          status?: string | null
+          user_id: string
+        }
+        Update: {
+          coins_amount?: number
+          created_at?: string | null
+          currency?: string
+          fiat_amount?: number
+          id?: string
+          payment_id?: string | null
+          payment_method?: string | null
+          payment_provider?: string | null
+          status?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coin_purchases_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      coins_wallets: {
+        Row: {
+          balance_coins: number | null
+          created_at: string | null
+          id: string
+          preferred_currency: string | null
+          total_purchased: number | null
+          total_received: number | null
+          total_spent: number | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          balance_coins?: number | null
+          created_at?: string | null
+          id?: string
+          preferred_currency?: string | null
+          total_purchased?: number | null
+          total_received?: number | null
+          total_spent?: number | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          balance_coins?: number | null
+          created_at?: string | null
+          id?: string
+          preferred_currency?: string | null
+          total_purchased?: number | null
+          total_received?: number | null
+          total_spent?: number | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coins_wallets_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       conversation_members: {
         Row: {
           conversation_id: string
@@ -953,6 +1044,128 @@ export type Database = {
           },
         ]
       }
+      gift_catalog: {
+        Row: {
+          animation_url: string | null
+          category: string
+          created_at: string | null
+          creator_share_pct: number | null
+          description: string | null
+          icon_url: string | null
+          id: string
+          is_active: boolean | null
+          name: string
+          price_coins: number
+          tamv_share_pct: number | null
+          tier_required: Database["public"]["Enums"]["membership_tier"] | null
+          xr_effect_id: string | null
+        }
+        Insert: {
+          animation_url?: string | null
+          category?: string
+          created_at?: string | null
+          creator_share_pct?: number | null
+          description?: string | null
+          icon_url?: string | null
+          id?: string
+          is_active?: boolean | null
+          name: string
+          price_coins: number
+          tamv_share_pct?: number | null
+          tier_required?: Database["public"]["Enums"]["membership_tier"] | null
+          xr_effect_id?: string | null
+        }
+        Update: {
+          animation_url?: string | null
+          category?: string
+          created_at?: string | null
+          creator_share_pct?: number | null
+          description?: string | null
+          icon_url?: string | null
+          id?: string
+          is_active?: boolean | null
+          name?: string
+          price_coins?: number
+          tamv_share_pct?: number | null
+          tier_required?: Database["public"]["Enums"]["membership_tier"] | null
+          xr_effect_id?: string | null
+        }
+        Relationships: []
+      }
+      gift_transactions: {
+        Row: {
+          coins_spent: number
+          created_at: string | null
+          fiat_value: number | null
+          fx_rate: number | null
+          gift_id: string
+          id: string
+          message: string | null
+          quantity: number | null
+          receiver_id: string
+          sender_id: string
+          stream_id: string
+          xr_effect_triggered: boolean | null
+        }
+        Insert: {
+          coins_spent: number
+          created_at?: string | null
+          fiat_value?: number | null
+          fx_rate?: number | null
+          gift_id: string
+          id?: string
+          message?: string | null
+          quantity?: number | null
+          receiver_id: string
+          sender_id: string
+          stream_id: string
+          xr_effect_triggered?: boolean | null
+        }
+        Update: {
+          coins_spent?: number
+          created_at?: string | null
+          fiat_value?: number | null
+          fx_rate?: number | null
+          gift_id?: string
+          id?: string
+          message?: string | null
+          quantity?: number | null
+          receiver_id?: string
+          sender_id?: string
+          stream_id?: string
+          xr_effect_triggered?: boolean | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gift_transactions_gift_id_fkey"
+            columns: ["gift_id"]
+            isOneToOne: false
+            referencedRelation: "gift_catalog"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gift_transactions_receiver_id_fkey"
+            columns: ["receiver_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gift_transactions_sender_id_fkey"
+            columns: ["sender_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gift_transactions_stream_id_fkey"
+            columns: ["stream_id"]
+            isOneToOne: false
+            referencedRelation: "live_streams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       global_posts: {
         Row: {
           author_id: string
@@ -1145,6 +1358,108 @@ export type Database = {
             columns: ["course_id"]
             isOneToOne: false
             referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      live_streams: {
+        Row: {
+          category: string | null
+          chat_enabled: boolean | null
+          created_at: string | null
+          description: string | null
+          ended_at: string | null
+          gifts_enabled: boolean | null
+          id: string
+          ingest_url: string | null
+          is_mature: boolean | null
+          max_viewers: number | null
+          membership_required:
+            | Database["public"]["Enums"]["membership_tier"]
+            | null
+          playback_url: string | null
+          started_at: string | null
+          status: string
+          stream_key: string | null
+          streamer_id: string
+          tags: string[] | null
+          thumbnail_url: string | null
+          title: string
+          total_gifts_count: number | null
+          total_gifts_value: number | null
+          updated_at: string | null
+          viewer_count: number | null
+          world_id: string | null
+        }
+        Insert: {
+          category?: string | null
+          chat_enabled?: boolean | null
+          created_at?: string | null
+          description?: string | null
+          ended_at?: string | null
+          gifts_enabled?: boolean | null
+          id?: string
+          ingest_url?: string | null
+          is_mature?: boolean | null
+          max_viewers?: number | null
+          membership_required?:
+            | Database["public"]["Enums"]["membership_tier"]
+            | null
+          playback_url?: string | null
+          started_at?: string | null
+          status?: string
+          stream_key?: string | null
+          streamer_id: string
+          tags?: string[] | null
+          thumbnail_url?: string | null
+          title: string
+          total_gifts_count?: number | null
+          total_gifts_value?: number | null
+          updated_at?: string | null
+          viewer_count?: number | null
+          world_id?: string | null
+        }
+        Update: {
+          category?: string | null
+          chat_enabled?: boolean | null
+          created_at?: string | null
+          description?: string | null
+          ended_at?: string | null
+          gifts_enabled?: boolean | null
+          id?: string
+          ingest_url?: string | null
+          is_mature?: boolean | null
+          max_viewers?: number | null
+          membership_required?:
+            | Database["public"]["Enums"]["membership_tier"]
+            | null
+          playback_url?: string | null
+          started_at?: string | null
+          status?: string
+          stream_key?: string | null
+          streamer_id?: string
+          tags?: string[] | null
+          thumbnail_url?: string | null
+          title?: string
+          total_gifts_count?: number | null
+          total_gifts_value?: number | null
+          updated_at?: string | null
+          viewer_count?: number | null
+          world_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "live_streams_streamer_id_fkey"
+            columns: ["streamer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "live_streams_world_id_fkey"
+            columns: ["world_id"]
+            isOneToOne: false
+            referencedRelation: "worlds"
             referencedColumns: ["id"]
           },
         ]
@@ -1734,6 +2049,112 @@ export type Database = {
           {
             foreignKeyName: "social_connections_following_id_fkey"
             columns: ["following_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      stream_chat: {
+        Row: {
+          created_at: string | null
+          gift_transaction_id: string | null
+          id: string
+          is_deleted: boolean | null
+          is_highlighted: boolean | null
+          is_pinned: boolean | null
+          message: string
+          message_type: string | null
+          stream_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          gift_transaction_id?: string | null
+          id?: string
+          is_deleted?: boolean | null
+          is_highlighted?: boolean | null
+          is_pinned?: boolean | null
+          message: string
+          message_type?: string | null
+          stream_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          gift_transaction_id?: string | null
+          id?: string
+          is_deleted?: boolean | null
+          is_highlighted?: boolean | null
+          is_pinned?: boolean | null
+          message?: string
+          message_type?: string | null
+          stream_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stream_chat_gift_transaction_id_fkey"
+            columns: ["gift_transaction_id"]
+            isOneToOne: false
+            referencedRelation: "gift_transactions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stream_chat_stream_id_fkey"
+            columns: ["stream_id"]
+            isOneToOne: false
+            referencedRelation: "live_streams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stream_chat_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      stream_viewers: {
+        Row: {
+          id: string
+          is_active: boolean | null
+          joined_at: string | null
+          left_at: string | null
+          stream_id: string
+          user_id: string
+          watch_duration_seconds: number | null
+        }
+        Insert: {
+          id?: string
+          is_active?: boolean | null
+          joined_at?: string | null
+          left_at?: string | null
+          stream_id: string
+          user_id: string
+          watch_duration_seconds?: number | null
+        }
+        Update: {
+          id?: string
+          is_active?: boolean | null
+          joined_at?: string | null
+          left_at?: string | null
+          stream_id?: string
+          user_id?: string
+          watch_duration_seconds?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stream_viewers_stream_id_fkey"
+            columns: ["stream_id"]
+            isOneToOne: false
+            referencedRelation: "live_streams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stream_viewers_user_id_fkey"
+            columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
