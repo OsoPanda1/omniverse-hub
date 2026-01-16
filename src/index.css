@@ -134,7 +134,7 @@
   
   /* Glass morphism */
   .glass {
-    background: hsla(220, 25%, 10%, 0.7);
+    background: hsla(220, 25%, 10%, 0.85);
     backdrop-filter: blur(20px);
     border: 1px solid hsla(220, 25%, 20%, 0.5);
   }
@@ -149,6 +149,11 @@
     background: hsla(180, 85%, 45%, 0.1);
     backdrop-filter: blur(20px);
     border: 1px solid hsla(180, 85%, 45%, 0.3);
+  }
+
+  /* Radial gradients for 3D effects */
+  .bg-gradient-radial {
+    background: radial-gradient(circle, var(--tw-gradient-stops));
   }
   
   /* Egyptian Pattern Overlay */

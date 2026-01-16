@@ -6,6 +6,7 @@ import { BlockchainSection } from "@/components/BlockchainSection";
 import { MembershipSection } from "@/components/MembershipSection";
 import { CTASection } from "@/components/CTASection";
 import { Footer } from "@/components/Footer";
+import { ChatButton } from "@/components/chat/ChatButton";
 
 const Index = () => {
   return (
@@ -20,6 +21,9 @@ const Index = () => {
         <CTASection />
       </main>
       <Footer />
+      
+      {/* Isabella AI Chat Widget */}
+      <ChatButton />
     </div>
   );
 };
