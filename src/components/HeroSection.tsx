@@ -141,36 +141,84 @@ export function HeroSection() {
             </motion.div>
           </motion.div>
 
-          {/* Right Content - Anubis Character */}
+          {/* Right Content - Anubis Character with 3D Effects */}
           <motion.div
             initial={{ opacity: 0, scale: 0.8, x: 50 }}
             animate={{ opacity: 1, scale: 1, x: 0 }}
             transition={{ duration: 1, delay: 0.3 }}
-            className="relative hidden lg:block"
+            className="relative hidden lg:flex items-center justify-center min-h-[600px]"
+            style={{ perspective: "1000px" }}
           >
-            {/* Glow Effect Behind */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-96 h-96 rounded-full bg-secondary/20 blur-3xl animate-pulse" />
+            {/* Multi-layer Glow Effects for 3D depth */}
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              {/* Outer glow */}
+              <div className="absolute w-[500px] h-[500px] rounded-full bg-gradient-radial from-secondary/30 via-secondary/10 to-transparent blur-3xl animate-pulse" />
+              {/* Middle glow */}
+              <div className="absolute w-80 h-80 rounded-full bg-gradient-radial from-primary/40 via-primary/15 to-transparent blur-2xl" style={{ animationDelay: "0.5s" }} />
+              {/* Inner glow */}
+              <div className="absolute w-60 h-60 rounded-full bg-gradient-radial from-secondary/50 via-transparent to-transparent blur-xl animate-pulse" style={{ animationDelay: "1s" }} />
             </div>
-            
-            {/* Character Image */}
-            <motion.img
-              src={anubisHero}
-              alt="Anubis - TAMV Guardian"
-              className="relative z-10 w-full max-w-lg mx-auto drop-shadow-2xl"
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            />
 
-            {/* Floating Cards */}
+            {/* 3D Rotating Ring Effect */}
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
+              className="absolute w-[450px] h-[450px] rounded-full border border-primary/20"
+              animate={{ rotateY: [0, 360] }}
+              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              style={{ transformStyle: "preserve-3d" }}
+            />
+            
+            {/* Character Container with 3D Transform */}
+            <motion.div
+              className="relative z-10"
+              animate={{ 
+                y: [0, -15, 0],
+                rotateY: [-2, 2, -2],
+              }}
+              transition={{ 
+                duration: 6, 
+                repeat: Infinity, 
+                ease: "easeInOut" 
+              }}
+              style={{ transformStyle: "preserve-3d" }}
+            >
+              {/* Shadow layer for 3D effect */}
+              <div 
+                className="absolute inset-0 translate-y-4 scale-95 opacity-30 blur-md"
+                style={{ transform: "translateZ(-50px)" }}
+              >
+                <img
+                  src={anubisHero}
+                  alt=""
+                  className="w-full max-w-md mx-auto"
+                  aria-hidden="true"
+                />
+              </div>
+              
+              {/* Main Character Image */}
+              <img
+                src={anubisHero}
+                alt="Anubis - TAMV Guardian"
+                className="relative w-full max-w-md mx-auto drop-shadow-[0_0_60px_rgba(59,229,213,0.4)]"
+                style={{ 
+                  filter: "drop-shadow(0 25px 50px rgba(0,0,0,0.5)) drop-shadow(0 0 30px rgba(212,175,55,0.3))",
+                  transform: "translateZ(50px)"
+                }}
+              />
+              
+              {/* Glowing outline effect */}
+              <div className="absolute inset-0 bg-gradient-to-t from-secondary/20 via-transparent to-primary/10 pointer-events-none rounded-full blur-2xl" />
+            </motion.div>
+
+            {/* Floating Cards - Repositioned to not overlap content */}
+            <motion.div
+              initial={{ opacity: 0, x: -50, y: -20 }}
+              animate={{ opacity: 1, x: 0, y: 0 }}
               transition={{ delay: 1 }}
-              className="absolute top-20 -left-4 glass rounded-xl p-4 shadow-xl"
+              className="absolute top-8 left-0 glass rounded-xl p-3 shadow-2xl border border-primary/30 z-20"
+              style={{ transform: "translateZ(100px)" }}
             >
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary/30 to-primary/10 flex items-center justify-center glow-gold">
                   <Shield className="w-5 h-5 text-primary" />
                 </div>
                 <div>
@@ -181,13 +229,14 @@ export function HeroSection() {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, x: 50, y: 20 }}
+              animate={{ opacity: 1, x: 0, y: 0 }}
               transition={{ delay: 1.2 }}
-              className="absolute bottom-32 -right-4 glass rounded-xl p-4 shadow-xl"
+              className="absolute bottom-16 right-0 glass rounded-xl p-3 shadow-2xl border border-secondary/30 z-20"
+              style={{ transform: "translateZ(100px)" }}
             >
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-secondary/30 to-secondary/10 flex items-center justify-center glow-cyan">
                   <Zap className="w-5 h-5 text-secondary" />
                 </div>
                 <div>
@@ -196,6 +245,29 @@ export function HeroSection() {
                 </div>
               </div>
             </motion.div>
+
+            {/* Additional floating particle effects */}
+            {[...Array(5)].map((_, i) => (
+              <motion.div
+                key={`particle-${i}`}
+                className="absolute w-2 h-2 rounded-full bg-primary/60"
+                style={{
+                  left: `${20 + Math.random() * 60}%`,
+                  top: `${20 + Math.random() * 60}%`,
+                }}
+                animate={{
+                  y: [0, -30, 0],
+                  x: [0, Math.random() * 20 - 10, 0],
+                  opacity: [0.3, 1, 0.3],
+                  scale: [0.5, 1, 0.5],
+                }}
+                transition={{
+                  duration: 3 + Math.random() * 2,
+                  repeat: Infinity,
+                  delay: i * 0.5,
+                }}
+              />
+            ))}
           </motion.div>
         </div>
       </div>

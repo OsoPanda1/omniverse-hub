@@ -595,6 +595,143 @@ export type Database = {
           },
         ]
       }
+      chat_messages: {
+        Row: {
+          content: string | null
+          conversation_id: string
+          created_at: string
+          id: string
+          is_deleted: boolean | null
+          is_edited: boolean | null
+          media_metadata: Json | null
+          media_url: string | null
+          message_type: string | null
+          reply_to_id: string | null
+          sender_id: string
+          updated_at: string
+        }
+        Insert: {
+          content?: string | null
+          conversation_id: string
+          created_at?: string
+          id?: string
+          is_deleted?: boolean | null
+          is_edited?: boolean | null
+          media_metadata?: Json | null
+          media_url?: string | null
+          message_type?: string | null
+          reply_to_id?: string | null
+          sender_id: string
+          updated_at?: string
+        }
+        Update: {
+          content?: string | null
+          conversation_id?: string
+          created_at?: string
+          id?: string
+          is_deleted?: boolean | null
+          is_edited?: boolean | null
+          media_metadata?: Json | null
+          media_url?: string | null
+          message_type?: string | null
+          reply_to_id?: string | null
+          sender_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chat_messages_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "conversations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "chat_messages_reply_to_id_fkey"
+            columns: ["reply_to_id"]
+            isOneToOne: false
+            referencedRelation: "chat_messages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      conversation_members: {
+        Row: {
+          conversation_id: string
+          id: string
+          is_blocked: boolean | null
+          is_muted: boolean | null
+          joined_at: string | null
+          last_read_at: string | null
+          role: string | null
+          user_id: string
+        }
+        Insert: {
+          conversation_id: string
+          id?: string
+          is_blocked?: boolean | null
+          is_muted?: boolean | null
+          joined_at?: string | null
+          last_read_at?: string | null
+          role?: string | null
+          user_id: string
+        }
+        Update: {
+          conversation_id?: string
+          id?: string
+          is_blocked?: boolean | null
+          is_muted?: boolean | null
+          joined_at?: string | null
+          last_read_at?: string | null
+          role?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "conversation_members_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "conversations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      conversations: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          id: string
+          is_active: boolean | null
+          last_message_at: string | null
+          owner_id: string | null
+          title: string | null
+          type: string
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          id?: string
+          is_active?: boolean | null
+          last_message_at?: string | null
+          owner_id?: string | null
+          title?: string | null
+          type?: string
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          id?: string
+          is_active?: boolean | null
+          last_message_at?: string | null
+          owner_id?: string | null
+          title?: string | null
+          type?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       courses: {
         Row: {
           category: string | null
@@ -815,6 +952,57 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      global_posts: {
+        Row: {
+          author_id: string
+          comment_count: number | null
+          content: string
+          created_at: string
+          id: string
+          is_pinned: boolean | null
+          like_count: number | null
+          media_urls: Json | null
+          moderation_notes: string | null
+          moderation_status: string | null
+          share_count: number | null
+          tags: string[] | null
+          updated_at: string
+          visibility: string | null
+        }
+        Insert: {
+          author_id: string
+          comment_count?: number | null
+          content: string
+          created_at?: string
+          id?: string
+          is_pinned?: boolean | null
+          like_count?: number | null
+          media_urls?: Json | null
+          moderation_notes?: string | null
+          moderation_status?: string | null
+          share_count?: number | null
+          tags?: string[] | null
+          updated_at?: string
+          visibility?: string | null
+        }
+        Update: {
+          author_id?: string
+          comment_count?: number | null
+          content?: string
+          created_at?: string
+          id?: string
+          is_pinned?: boolean | null
+          like_count?: number | null
+          media_urls?: Json | null
+          moderation_notes?: string | null
+          moderation_status?: string | null
+          share_count?: number | null
+          tags?: string[] | null
+          updated_at?: string
+          visibility?: string | null
+        }
+        Relationships: []
       }
       group_members: {
         Row: {
@@ -1047,6 +1235,51 @@ export type Database = {
           },
         ]
       }
+      media_files: {
+        Row: {
+          created_at: string | null
+          duration_seconds: number | null
+          file_name: string | null
+          file_size: number | null
+          file_type: string
+          id: string
+          metadata: Json | null
+          mime_type: string | null
+          owner_id: string
+          processing_status: string | null
+          storage_path: string
+          thumbnail_url: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          duration_seconds?: number | null
+          file_name?: string | null
+          file_size?: number | null
+          file_type: string
+          id?: string
+          metadata?: Json | null
+          mime_type?: string | null
+          owner_id: string
+          processing_status?: string | null
+          storage_path: string
+          thumbnail_url?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          duration_seconds?: number | null
+          file_name?: string | null
+          file_size?: number | null
+          file_type?: string
+          id?: string
+          metadata?: Json | null
+          mime_type?: string | null
+          owner_id?: string
+          processing_status?: string | null
+          storage_path?: string
+          thumbnail_url?: string | null
+        }
+        Relationships: []
+      }
       messages: {
         Row: {
           channel_id: string | null
@@ -1229,6 +1462,86 @@ export type Database = {
             columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      post_comments: {
+        Row: {
+          author_id: string
+          content: string
+          created_at: string
+          id: string
+          is_deleted: boolean | null
+          like_count: number | null
+          parent_id: string | null
+          post_id: string
+        }
+        Insert: {
+          author_id: string
+          content: string
+          created_at?: string
+          id?: string
+          is_deleted?: boolean | null
+          like_count?: number | null
+          parent_id?: string | null
+          post_id: string
+        }
+        Update: {
+          author_id?: string
+          content?: string
+          created_at?: string
+          id?: string
+          is_deleted?: boolean | null
+          like_count?: number | null
+          parent_id?: string | null
+          post_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "post_comments_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "post_comments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "post_comments_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "global_posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      post_reactions: {
+        Row: {
+          created_at: string | null
+          id: string
+          post_id: string
+          reaction_type: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          post_id: string
+          reaction_type?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          post_id?: string
+          reaction_type?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "post_reactions_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "global_posts"
             referencedColumns: ["id"]
           },
         ]
@@ -1603,6 +1916,81 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      user_blocks: {
+        Row: {
+          blocked_id: string
+          blocker_id: string
+          created_at: string | null
+          id: string
+          reason: string | null
+        }
+        Insert: {
+          blocked_id: string
+          blocker_id: string
+          created_at?: string | null
+          id?: string
+          reason?: string | null
+        }
+        Update: {
+          blocked_id?: string
+          blocker_id?: string
+          created_at?: string | null
+          id?: string
+          reason?: string | null
+        }
+        Relationships: []
+      }
+      user_permissions: {
+        Row: {
+          can_create_channel: boolean | null
+          can_create_group: boolean | null
+          can_dm: boolean | null
+          can_join_group: boolean | null
+          can_moderate: boolean | null
+          can_post_global: boolean | null
+          can_upload_audio: boolean | null
+          can_upload_image: boolean | null
+          can_upload_video: boolean | null
+          daily_post_limit: number | null
+          id: string
+          max_file_size_mb: number | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          can_create_channel?: boolean | null
+          can_create_group?: boolean | null
+          can_dm?: boolean | null
+          can_join_group?: boolean | null
+          can_moderate?: boolean | null
+          can_post_global?: boolean | null
+          can_upload_audio?: boolean | null
+          can_upload_image?: boolean | null
+          can_upload_video?: boolean | null
+          daily_post_limit?: number | null
+          id?: string
+          max_file_size_mb?: number | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          can_create_channel?: boolean | null
+          can_create_group?: boolean | null
+          can_dm?: boolean | null
+          can_join_group?: boolean | null
+          can_moderate?: boolean | null
+          can_post_global?: boolean | null
+          can_upload_audio?: boolean | null
+          can_upload_image?: boolean | null
+          can_upload_video?: boolean | null
+          daily_post_limit?: number | null
+          id?: string
+          max_file_size_mb?: number | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
       }
       wallets: {
         Row: {
