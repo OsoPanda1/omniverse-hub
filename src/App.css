@@ -1,23 +1,58 @@
+/* App.css – Shell de aplicación TAMV MD-X4
+   - Full viewport
+   - Delega tipografía y colores a Tailwind/index.css
+   - No limita el ancho del #root ni rompe el hero XR
+*/
+
+/* Layout raíz: deja que la app ocupe todo el viewport */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
 #root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+  width: 100%;
+  min-height: 100vh;        /* full viewport, permite scroll cuando haga falta */
+  display: flex;
+  flex-direction: column;   /* header / main / footer */
 }
 
+/* Contenedor principal de la SPA (opcional, si lo usas) */
+.app-shell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: transparent;  /* el fondo lo gobierna el hero / layout */
+}
+
+/* Layout base de navegación (si usas un wrapper global) */
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Por compatibilidad, si aún hay componentes que usan .card o .logo
+   (no afecta al hero ni al sistema de 7 capas / MSR)
+*/
 .logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+  height: 4.5rem;
+  padding: 1.25rem;
+  will-change: filter, transform;
+  transition: filter 250ms ease, transform 250ms ease;
 }
 
+.logo:hover {
+  filter: drop-shadow(0 0 1.5rem hsla(180, 85%, 45%, 0.7));
+  transform: translateY(-2px);
+}
+
+.logo.react:hover {
+  filter: drop-shadow(0 0 1.5rem hsla(200, 90%, 60%, 0.8));
+}
+
+/* Animación opcional si aún quieres el spin para un loader de sistema */
 @keyframes logo-spin {
   from {
     transform: rotate(0deg);
@@ -28,15 +63,19 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
+  .logo--spin {
     animation: logo-spin infinite 20s linear;
   }
 }
 
+/* Tarjetas genéricas (si existen fuera del design system Tailwind) */
 .card {
-  padding: 2em;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
 }
 
+/* Texto de ayuda genérico */
 .read-the-docs {
   color: #888;
+  font-size: 0.85rem;
 }
