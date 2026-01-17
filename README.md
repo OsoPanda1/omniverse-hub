@@ -126,7 +126,12 @@ No es una red social convencional: es una **infraestructura civilizatoria Web 4.
 - **MSR Blockchain™**: memoria soberana auditable.  
 - **DreamSpaces™**: espacios XR/4D multisensoriales.  
 - **KAOS Audio™**: experiencias sonoras inmersivas.  
-- **Anubis Sentinel™**: IA defensiva para seguridad.  
+- **Anubis Sentinel™**: IA defensiva para seguridad.
+- **Horus Sentinel**: IA defensiva hibrida para seguridad.
+- **Dekateotl System**: Sistema Orquestador de Vigilancia con 11 capas encriptadas
+- **Aztek Gods System**: Subsistema de Orquestacion hibrida de vigilancia con 11 capas extras alternativas de encriptacion.
+- **EOCT System**:  sistema operativo civilizatorio que articula todos los módulos del TAMV (IA, blockchain, XR/3D/4D, identidad federada y economía creadora) bajo un marco ceremonial, transparente y soberano.
+
 
 Cada sistema se crea como **acto de confianza y legado cultural**, dedicado a la comunidad y auditable públicamente.
 
@@ -134,6 +139,7 @@ Cada sistema se crea como **acto de confianza y legado cultural**, dedicado a la
 
 ## 🌍 Dedicación
 TAMV nace **desde México para Latinoamérica y el mundo**, dedicado a:  
+- **Reyna Trejo Serrano** Madre del CEO Fundador de TAMV ONLINE 
 - Creadores que buscan justicia económica.  
 - Comunidades que exigen soberanía digital.  
 - Ciudadanos que merecen identidad protegida.  
@@ -145,10 +151,3 @@ TAMV nace **desde México para Latinoamérica y el mundo**, dedicado a:
 Proyecto soberano TAMV DM‑X4 Quantum.  
 Uso comunitario bajo marco civilizatorio LATAM.  
 Cada fork es un acto de confianza, cada contribución es parte del legado.
-```
-
----
-
-⚡ Este README responde **todo lo que pediste**: qué es, qué hace, qué no hace, qué ofrece, qué lo hace especial, cómo se posiciona, qué busca, qué tecnologías integra, para quién está dirigido, dónde y por qué nace, quién lo hace, biografía del inventor, paradigmas que rompe, sistemas propios y dedicación.  
-
-¿Quieres que le agregue también un **diagrama ASCII de arquitectura** dentro del mismo README para que los devs visualicen rápido cómo se conectan los sistemas?
