@@ -1,8 +1,14 @@
 import type { Config } from "tailwindcss";
 
-export default {
+const config: Config = {
   darkMode: ["class"],
-  content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
+  content: [
+    "./index.html",
+    "./src/**/*.{ts,tsx}",
+    "./pages/**/*.{ts,tsx}",
+    "./components/**/*.{ts,tsx}",
+    "./app/**/*.{ts,tsx}"
+  ],
   prefix: "",
   theme: {
     container: {
@@ -14,9 +20,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        orbitron: ['Orbitron', 'sans-serif'],
-        rajdhani: ['Rajdhani', 'sans-serif'],
-        space: ['Space Grotesk', 'sans-serif'],
+        orbitron: ["Orbitron", "sans-serif"],
+        rajdhani: ["Rajdhani", "sans-serif"],
+        space: ["Space Grotesk", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -124,10 +130,14 @@ export default {
       },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-cosmic": "linear-gradient(180deg, hsl(220 20% 6%), hsl(260 50% 12%), hsl(220 20% 6%))",
-        "gradient-hero": "linear-gradient(135deg, hsl(220 20% 6%) 0%, hsl(260 50% 15%) 50%, hsl(220 20% 6%) 100%)",
+        "gradient-cosmic":
+          "linear-gradient(180deg, hsl(220 20% 6%), hsl(260 50% 12%), hsl(220 20% 6%))",
+        "gradient-hero":
+          "linear-gradient(135deg, hsl(220 20% 6%) 0%, hsl(260 50% 15%) 50%, hsl(220 20% 6%) 100%)",
       },
     },
   },
   plugins: [require("tailwindcss-animate")],
-} satisfies Config;
+};
+
+export default config;
