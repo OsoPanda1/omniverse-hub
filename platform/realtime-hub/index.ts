@@ -55,7 +55,6 @@ export class RealtimeHub {
     });
   }
 
-  // Llamado por el event-bus para propagar xr_effect_triggered
   broadcastXrEvent(event: unknown & { dreamspaceId?: string }) {
     const payload = JSON.stringify({ type: "xr_event", data: event });
     for (const [socket, meta] of this.clients.entries()) {
@@ -69,7 +68,6 @@ export class RealtimeHub {
   }
 }
 
-// Arranque directo
 if (require.main === module) {
   // eslint-disable-next-line no-new
   new RealtimeHub({
