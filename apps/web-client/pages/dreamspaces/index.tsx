@@ -1,5 +1,11 @@
 // /apps/web-client/pages/dreamspaces/index.tsx
-import React, { useMemo, useState, useCallback } from "react";
+import React, {
+  useMemo,
+  useState,
+  useCallback,
+  useEffect,
+  useRef,
+} from "react";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import {
@@ -11,10 +17,10 @@ type DreamspacesPageProps = {
   userId: string;
   dreamspaceId: string;
   apiBaseUrl?: string;
+  realtimeUrl?: string; // ws://host:4301/realtime
 };
 
 function AuroraShell({ active }: { active: boolean }) {
-  // Aquí puedes conectar shaders reales (drei + customMaterial)
   if (!active) return null;
   return (
     <mesh>
@@ -59,20 +65,23 @@ function DreamspaceScene({ activeEffectId }: { activeEffectId?: string }) {
 function EffectButton({
   effect,
   isActive,
+  isPending,
   onTrigger,
 }: {
   effect: XrEffectDefinition;
   isActive: boolean;
+  isPending: boolean;
   onTrigger: () => void;
 }) {
   return (
     <button
       onClick={onTrigger}
+      disabled={isPending}
       className={`px-3 py-2 rounded-md text-sm border transition-all ${
         isActive
           ? "border-cyan-glow/70 bg-cyan/20 text-cyan-200 shadow-[0_0_18px_rgba(34,211,238,0.8)]"
           : "border-border bg-background/40 text-foreground/80 hover:border-cyan/60 hover:bg-cosmic/80"
-      }`}
+      } ${isPending ? "opacity-60 cursor-wait" : ""}`}
     >
       <div className="flex flex-col items-start gap-0.5">
         <span className="font-rajdhani tracking-wide uppercase">
@@ -87,11 +96,61 @@ function EffectButton({
 }
 
 export function DreamspacesPage(props: DreamspacesPageProps) {
-  const { userId, dreamspaceId, apiBaseUrl = "/api" } = props;
+  const {
+    userId,
+    dreamspaceId,
+    apiBaseUrl = "http://localhost:4101",
+    realtimeUrl = "ws://localhost:4301/realtime",
+  } = props;
+
   const [activeEffectId, setActiveEffectId] = useState<string | undefined>();
   const [pendingEffectId, setPendingEffectId] = useState<string | undefined>();
+  const wsRef = useRef<WebSocket | null>(null);
 
   const effects = useMemo(() => XR_EFFECTS_REGISTRY, []);
+
+  useEffect(() => {
+    const ws = new WebSocket(realtimeUrl);
+    wsRef.current = ws;
+
+    ws.addEventListener("open", () => {
+      ws.send(
+        JSON.stringify({
+          type: "hello",
+          userId,
+          dreamspaceId,
+        }),
+      );
+    });
+
+    ws.addEventListener("message", (event) => {
+      try {
+        const msg = JSON.parse(event.data.toString());
+        if (msg.type === "xr_event") {
+          const xr = msg.data as {
+            effectId?: string;
+            durationMs?: number;
+          };
+          if (xr.effectId) {
+            setActiveEffectId(xr.effectId);
+            if (xr.durationMs && xr.durationMs > 0) {
+              setTimeout(() => setActiveEffectId(undefined), xr.durationMs);
+            }
+          }
+        }
+      } catch {
+        // ignorar errores de parseo
+      }
+    });
+
+    ws.addEventListener("close", () => {
+      wsRef.current = null;
+    });
+
+    return () => {
+      ws.close();
+    };
+  }, [realtimeUrl, userId, dreamspaceId]);
 
   const triggerEffect = useCallback(
     async (effect: XrEffectDefinition) => {
@@ -115,6 +174,7 @@ export function DreamspacesPage(props: DreamspacesPageProps) {
           return;
         }
 
+        // En caso de que el hub no esté, reflejamos localmente
         setActiveEffectId(effect.id);
         setTimeout(() => {
           setActiveEffectId(undefined);
@@ -170,9 +230,8 @@ export function DreamspacesPage(props: DreamspacesPageProps) {
                     key={effect.id}
                     effect={effect}
                     isActive={isActive}
-                    onTrigger={() =>
-                      !isPending && triggerEffect(effect).catch(console.error)
-                    }
+                    isPending={isPending}
+                    onTrigger={() => !isPending && triggerEffect(effect)}
                   />
                 );
               })}
@@ -193,7 +252,8 @@ export function DreamspacesPage(props: DreamspacesPageProps) {
               <span className="font-mono text-[10px]">
                 xr_effect_triggered
               </span>{" "}
-              en el bus de eventos, anclable a economía MSR y métricas SLO.
+              en el bus de eventos, listo para anclarse a economía MSR y
+              métricas SLO.
             </p>
           </div>
         </aside>
@@ -202,13 +262,13 @@ export function DreamspacesPage(props: DreamspacesPageProps) {
   );
 }
 
-// Si necesitas una página Next-like por defecto:
 export default function DreamspacesPageWrapper() {
   return (
     <DreamspacesPage
       userId="demo-user"
       dreamspaceId="demo-dreamspace"
       apiBaseUrl="http://localhost:4101"
+      realtimeUrl="ws://localhost:4301/realtime"
     />
   );
 }
