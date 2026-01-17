@@ -1,5 +1,5 @@
 // /services/dreamspaces-service/index.ts
-import http from "node:http";
+import http, { type IncomingMessage, type ServerResponse } from "node:http";
 import { parse } from "node:url";
 import {
   XR_EFFECTS_REGISTRY,
@@ -8,7 +8,7 @@ import {
   createXrEffectTriggerEvent,
   type XrEffectTriggerContext,
 } from "../../libraries/lib-xr-effects";
-import type { IncomingMessage, ServerResponse } from "node:http";
+import type { EventBusEmitter } from "../../platform/event-bus/local-adapter";
 
 export interface Dreamspace {
   id: string;
@@ -24,7 +24,7 @@ export interface DreamspacesServiceConfig {
   port: number;
   host?: string;
   logger?: Pick<Console, "log" | "error" | "warn">;
-  emitEvent?: (topic: string, payload: unknown) => Promise<void>;
+  emitEvent?: EventBusEmitter;
 }
 
 const DREAMSPACES_MEMORY_STORE = new Map<string, Dreamspace>();
@@ -120,7 +120,6 @@ async function handleTriggerXrEffect(
 
   const event = createXrEffectTriggerEvent(effect, payload.ctx);
 
-  // Emite a bus de eventos si está configurado
   if (config.emitEvent) {
     await config.emitEvent("xr.events", event);
   }
@@ -152,6 +151,10 @@ function router(
     return void handleTriggerXrEffect(req, res, config);
   }
 
+  if (req.method && !["GET", "POST"].includes(req.method)) {
+    return methodNotAllowed(res);
+  }
+
   return notFound(res);
 }
 
@@ -181,7 +184,6 @@ export function createDreamspacesServer(config: DreamspacesServiceConfig) {
   };
 }
 
-// Permite levantar directo con `node dist/index.js`
 if (require.main === module) {
   const instance = createDreamspacesServer({
     port: Number(process.env.PORT ?? 4101),
