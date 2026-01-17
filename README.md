@@ -1,4 +1,4 @@
-# 🌌 TAMV DM‑X4 Quantum – Ecosistema Operativo Civilizatorio (EOCT)
+# TAMV DM‑X4 Quantum – Ecosistema Operativo Civilizatorio
 *Orgullosamente Realmontenses*
 ![Build Status](https://img.shields.io/badge/build-passing-brightgreen)
 ![Version](https://img.shields.io/badge/version-1.0.0-blue)
@@ -8,6 +8,7 @@
 – *No Imitamos el Futuro. Nosotros Somos el Futuro. Lo Soñamos, Lo Creamos, Lo Sentimos. Y Definitivamente, Lo Vivimos*
 - *Edwin Oswaldo Castillo Trejo (Anubis Villaseñor) -CEO Fundador TAMV ONLINE-*
 ---
+
 ![Build Status](https://img.shields.io/badge/build-passing-brightgreen)
 ![Version](https://img.shields.io/badge/version-1.0.0-blue)
 ![License](https://img.shields.io/badge/license-LATAM%20Civilizatorio-orange)
@@ -173,7 +174,7 @@ TAMV nace **desde México para Latinoamérica y el mundo**, dedicado a:
 - Comunidades que exigen soberanía digital.  
 - Ciudadanos que merecen identidad protegida.  
 - Instituciones que requieren transparencia y compliance.  
-- **Y en especial, dedicado a mi madre, cuya fuerza, amor y ejemplo son el verdadero cimiento de este proyecto.**  
+- **Y en especial, dedicado a *Reina Trejo Serrano* mi madre, cuya fuerza, amor y ejemplo son el verdadero cimiento de este proyecto.**  
 
 ---
 
