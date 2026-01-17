@@ -52,6 +52,12 @@
     --deep-purple: 260 70% 35%;
     --cosmic-black: 220 20% 6%;
     --nebula: 260 50% 20%;
+
+    /* Quantum / XR Tokens extra (para portal y 7 capas) */
+    --quantum-core: 200 90% 60%;
+    --quantum-outer: 260 80% 55%;
+    --xr-glow-soft: 185 100% 65%;
+    --xr-glow-hard: 185 100% 75%;
     
     /* Gradients */
     --gradient-gold: linear-gradient(135deg, hsl(45 80% 55%), hsl(35 85% 45%));
@@ -59,11 +65,15 @@
     --gradient-royal: linear-gradient(135deg, hsl(220 90% 55%), hsl(260 70% 45%));
     --gradient-cosmic: linear-gradient(180deg, hsl(220 20% 6%), hsl(260 50% 12%), hsl(220 20% 6%));
     --gradient-hero: linear-gradient(135deg, hsl(220 20% 6%) 0%, hsl(260 50% 15%) 50%, hsl(220 20% 6%) 100%);
+    --gradient-portal-vertical: linear-gradient(180deg, hsla(180, 85%, 55%, 0.7), hsla(200, 90%, 60%, 0.2), transparent);
+    --gradient-portal-ring: conic-gradient(from 0deg, hsla(180, 85%, 55%, 0.4), hsla(260, 70%, 65%, 0.5), hsla(45, 80%, 60%, 0.35), hsla(180, 85%, 55%, 0.4));
     
     /* Shadows */
     --shadow-gold: 0 0 30px hsla(45, 80%, 55%, 0.3);
     --shadow-cyan: 0 0 30px hsla(180, 85%, 45%, 0.3);
     --shadow-glow: 0 0 60px hsla(180, 100%, 50%, 0.4);
+    --shadow-portal: 0 0 80px hsla(180, 95%, 60%, 0.6);
+    --shadow-xr-depth: 0 40px 120px hsla(220, 60%, 5%, 0.95);
     
     /* Sidebar */
     --sidebar-background: 220 25% 8%;
@@ -131,6 +141,21 @@
   .glow-text-cyan {
     text-shadow: 0 0 10px hsla(180, 85%, 45%, 0.5), 0 0 20px hsla(180, 85%, 45%, 0.3);
   }
+
+  /* XR volumetric glow para portal y columnas de luz */
+  .xr-column-light {
+    background: var(--gradient-portal-vertical);
+    box-shadow: 0 0 60px hsla(180, 90%, 60%, 0.6), 0 0 140px hsla(200, 90%, 60%, 0.6);
+  }
+
+  .xr-portal-ring {
+    background: var(--gradient-portal-ring);
+    box-shadow: 0 0 80px hsla(180, 95%, 60%, 0.7);
+  }
+
+  .xr-depth-shadow {
+    box-shadow: var(--shadow-xr-depth);
+  }
   
   /* Glass morphism */
   .glass {
@@ -154,6 +179,14 @@
   /* Radial gradients for 3D effects */
   .bg-gradient-radial {
     background: radial-gradient(circle, var(--tw-gradient-stops));
+  }
+
+  /* Fondo cuántico completo para secciones XR */
+  .bg-quantum-field {
+    background-image:
+      radial-gradient(circle at 5% 0%, hsla(180, 85%, 45%, 0.25), transparent 55%),
+      radial-gradient(circle at 95% 100%, hsla(260, 70%, 50%, 0.25), transparent 55%),
+      radial-gradient(circle at 50% 50%, hsl(220 20% 6%), hsl(220 20% 3%));
   }
   
   /* Egyptian Pattern Overlay */
@@ -184,6 +217,20 @@
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
+  }
+
+  /* Halo orbital para items de capas federadas */
+  .federated-orbit {
+    position: relative;
+  }
+
+  .federated-orbit::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    border: 1px dashed hsla(180, 85%, 55%, 0.35);
+    opacity: 0.7;
   }
   
   /* Scrollbar */
@@ -223,6 +270,19 @@
   .animate-rotate-slow {
     animation: rotateSlow 20s linear infinite;
   }
+
+  /* XR Portal animations */
+  .animate-portal-breath {
+    animation: portalBreath 12s ease-in-out infinite;
+  }
+
+  .animate-portal-ring {
+    animation: portalRing 18s linear infinite;
+  }
+
+  .animate-quantum-noise {
+    animation: quantumNoise 10s ease-in-out infinite;
+  }
   
   @keyframes float {
     0%, 100% { transform: translateY(0); }
@@ -242,6 +302,22 @@
   @keyframes rotateSlow {
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
+  }
+
+  @keyframes portalBreath {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.06); opacity: 1; }
+  }
+
+  @keyframes portalRing {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  @keyframes quantumNoise {
+    0% { opacity: 0.3; filter: blur(12px); }
+    50% { opacity: 0.7; filter: blur(20px); }
+    100% { opacity: 0.3; filter: blur(12px); }
   }
   
   /* Gradient text */
