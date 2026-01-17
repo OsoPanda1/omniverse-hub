@@ -4,6 +4,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
+
+/* Core TAMV MD-X4 surfaces */
 import Index from "./pages/Index";
 import Auth from "./pages/Auth";
 import Dashboard from "./pages/Dashboard";
@@ -19,18 +21,27 @@ const App = () => (
   <QueryClientProvider client={queryClient}>
     <AuthProvider>
       <TooltipProvider>
+        {/* Notificaciones globales XR-ready */}
         <Toaster />
         <Sonner />
+
+        {/* Router principal TAMV */}
         <BrowserRouter>
           <Routes>
+            {/* Portal de entrada MD-X4 */}
             <Route path="/" element={<Index />} />
+
+            {/* Autenticación e identidad federada (MSR / OIDC / etc.) */}
             <Route path="/auth" element={<Auth />} />
+
+            {/* Núcleo operativo de las 7 capas */}
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/feed" element={<Feed />} />
             <Route path="/streams" element={<Streams />} />
             <Route path="/messages" element={<Messages />} />
             <Route path="/marketplace" element={<Marketplace />} />
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+
+            {/* Catch-all */}
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
