@@ -1,26 +1,185 @@
 <!doctype html>
-<html lang="en">
+<html lang="es" dir="ltr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- TODO: Set the document title to the name of your application -->
-    <title>Lovable App</title>
-    <meta name="description" content="Lovable Generated Project" />
-    <meta name="author" content="Lovable" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
 
-    <!-- TODO: Update og:title to match your application name -->
-    <meta property="og:title" content="Lovable App" />
-    <meta property="og:description" content="Lovable Generated Project" />
+    <!-- Identidad principal -->
+    <title>TAMV · Quantum Federated AI Ecosystem</title>
+    <meta
+      name="description"
+      content="TAMV es un ecosistema cuántico-federado impulsado por IA para identidad soberana, gobernanza distribuida y experiencias XR inmersivas."
+    />
+    <meta name="author" content="TAMV Labs" />
+    <meta
+      name="keywords"
+      content="TAMV, inteligencia artificial, ecosistema federado, blockchain, identidad digital, gobernanza, XR, metaverso, holografía"
+    />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="language" content="es" />
+    <meta name="revisit-after" content="7 days" />
+
+    <!-- Canonical y alternates -->
+    <link rel="canonical" href="https://tamv.ai/" />
+    <link rel="alternate" href="https://tamv.ai/" hreflang="es-mx" />
+    <link rel="alternate" href="https://tamv.ai/en" hreflang="en" />
+
+    <!-- GEO / Local SEO -->
+    <meta name="geo.region" content="MX-HID" />
+    <meta name="geo.placename" content="Tizayuca" />
+    <meta name="geo.position" content="19.8378;-98.9804" />
+    <meta name="ICBM" content="19.8378,-98.9804" />
+    <meta name="geo.country" content="MX" />
+
+    <!-- Contacto / organización -->
+    <meta name="organization" content="TAMV Labs" />
+    <meta name="url" content="https://tamv.ai/" />
+    <meta name="rating" content="general" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="TAMV · Quantum Federated AI Ecosystem" />
+    <meta
+      property="og:description"
+      content="Infraestructura federada impulsada por IA para identidad soberana, gobernanza distribuida y espacios XR."
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <meta property="og:url" content="https://tamv.ai/" />
+    <meta
+      property="og:image"
+      content="https://tamv.ai/opengraph/tamv-og-hero.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Interfaz cuántico-federada de TAMV con visuales holográficos."
+    />
+    <meta property="og:site_name" content="TAMV" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:locale:alternate" content="en_US" />
 
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Lovable" />
-    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <meta name="twitter:site" content="@tamv_ai" />
+    <meta name="twitter:creator" content="@tamv_ai" />
+    <meta name="twitter:title" content="TAMV · Quantum Federated AI Ecosystem" />
+    <meta
+      name="twitter:description"
+      content="Ecosistema federado impulsado por IA para identidad, gobernanza y experiencias XR."
+    />
+    <meta
+      name="twitter:image"
+      content="https://tamv.ai/opengraph/tamv-og-hero.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Visual cuántico-holográfico representando el núcleo de TAMV."
+    />
+
+    <!-- Seguridad básica (ajusta dominios para producción real) -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="
+        default-src 'self';
+        script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com;
+        style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+        img-src 'self' data: https://tamv.ai;
+        font-src 'self' https://fonts.gstatic.com;
+        connect-src 'self' https://api.tamv.ai wss://api.tamv.ai;
+        frame-ancestors 'self';
+        base-uri 'self';
+        form-action 'self'
+      "
+    />
+
+    <!-- PWA / branding -->
+    <meta name="theme-color" content="#020617" />
+    <meta name="application-name" content="TAMV" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="TAMV" />
+    <link rel="icon" type="image/svg+xml" href="/tamv-logo.svg" />
+    <link rel="alternate icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/icons/tamv-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Tipografías Tailwind (Orbitron, Rajdhani, Space Grotesk) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Rajdhani:wght@400;600;700&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Datos estructurados para SEO / AI (Organization + WebSite + app AI) -->
+    <script type="application/ld+json">
+      {
+        "@context": [
+          "https://schema.org",
+          {
+            "aiApplication": "https://schema.org/SoftwareApplication"
+          }
+        ],
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://tamv.ai/#org",
+            "name": "TAMV Labs",
+            "url": "https://tamv.ai/",
+            "logo": "https://tamv.ai/opengraph/tamv-og-hero.png",
+            "description": "Laboratorio de innovación para el ecosistema cuántico-federado TAMV.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Tizayuca",
+              "addressRegion": "Hidalgo",
+              "addressCountry": "MX"
+            },
+            "sameAs": [
+              "https://x.com/tamv_ai",
+              "https://github.com/tamv-labs"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://tamv.ai/#website",
+            "url": "https://tamv.ai/",
+            "name": "TAMV",
+            "publisher": { "@id": "https://tamv.ai/#org" },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://tamv.ai/search?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://tamv.ai/#isabella",
+            "name": "Isabella · Federated AI Core",
+            "applicationCategory": "AI assistant",
+            "operatingSystem": "Web",
+            "description": "Módulo de IA federada que orquesta identidades, gobernanza y experiencias XR dentro del ecosistema TAMV.",
+            "creator": { "@id": "https://tamv.ai/#org" },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        ]
+      }
+    </script>
+
+    <!-- Preload bundle principal (Vite/React) -->
+    <link rel="modulepreload" href="/src/main.tsx" />
   </head>
 
-  <body>
+  <body class="bg-cosmic text-foreground antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
+
