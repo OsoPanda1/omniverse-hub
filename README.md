@@ -4,8 +4,10 @@
 ![Version](https://img.shields.io/badge/version-1.0.0-blue)
 ![License](https://img.shields.io/badge/license-LATAM%20Civilizatorio-orange)
 
-# 🌌 TAMV DM‑X4 Quantum – *No Imitamos el Futuro. Nosotros Somos el Futuro. Lo Soñamos, Lo Creamos, Lo Sentimos. Y Definitivamente, Lo Vivimos*
+# TAMV DM‑X4 Quantum
+– *No Imitamos el Futuro. Nosotros Somos el Futuro. Lo Soñamos, Lo Creamos, Lo Sentimos. Y Definitivamente, Lo Vivimos*
 - *Edwin Oswaldo Castillo Trejo (Anubis Villaseñor -CEO Fundador TAMV ONLINE-*
+---
 ![Build Status](https://img.shields.io/badge/build-passing-brightgreen)
 ![Version](https://img.shields.io/badge/version-1.0.0-blue)
 ![License](https://img.shields.io/badge/license-LATAM%20Civilizatorio-orange)
