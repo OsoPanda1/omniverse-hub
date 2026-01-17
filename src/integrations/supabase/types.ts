@@ -544,6 +544,38 @@ export type Database = {
           },
         ]
       }
+      channel_subscribers: {
+        Row: {
+          channel_id: string
+          id: string
+          notifications_enabled: boolean | null
+          subscribed_at: string
+          user_id: string
+        }
+        Insert: {
+          channel_id: string
+          id?: string
+          notifications_enabled?: boolean | null
+          subscribed_at?: string
+          user_id: string
+        }
+        Update: {
+          channel_id?: string
+          id?: string
+          notifications_enabled?: boolean | null
+          subscribed_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "channel_subscribers_channel_id_fkey"
+            columns: ["channel_id"]
+            isOneToOne: false
+            referencedRelation: "groups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       channels: {
         Row: {
           created_at: string | null
@@ -1222,6 +1254,9 @@ export type Database = {
           group_id: string
           id: string
           joined_at: string | null
+          muted_until: string | null
+          nickname: string | null
+          permissions: Json | null
           role: string | null
           user_id: string
         }
@@ -1229,6 +1264,9 @@ export type Database = {
           group_id: string
           id?: string
           joined_at?: string | null
+          muted_until?: string | null
+          nickname?: string | null
+          permissions?: Json | null
           role?: string | null
           user_id: string
         }
@@ -1236,6 +1274,9 @@ export type Database = {
           group_id?: string
           id?: string
           joined_at?: string | null
+          muted_until?: string | null
+          nickname?: string | null
+          permissions?: Json | null
           role?: string | null
           user_id?: string
         }
@@ -1259,10 +1300,12 @@ export type Database = {
       groups: {
         Row: {
           avatar_url: string | null
+          channel_type: string | null
           cover_url: string | null
           created_at: string | null
           description: string | null
           id: string
+          is_channel: boolean | null
           is_public: boolean | null
           member_count: number | null
           membership_required:
@@ -1275,10 +1318,12 @@ export type Database = {
         }
         Insert: {
           avatar_url?: string | null
+          channel_type?: string | null
           cover_url?: string | null
           created_at?: string | null
           description?: string | null
           id?: string
+          is_channel?: boolean | null
           is_public?: boolean | null
           member_count?: number | null
           membership_required?:
@@ -1291,10 +1336,12 @@ export type Database = {
         }
         Update: {
           avatar_url?: string | null
+          channel_type?: string | null
           cover_url?: string | null
           created_at?: string | null
           description?: string | null
           id?: string
+          is_channel?: boolean | null
           is_public?: boolean | null
           member_count?: number | null
           membership_required?:
@@ -1550,6 +1597,303 @@ export type Database = {
           },
         ]
       }
+      marketplace_bids: {
+        Row: {
+          bid_amount: number
+          bidder_id: string
+          created_at: string
+          id: string
+          is_winning: boolean | null
+          listing_id: string
+          status: string | null
+        }
+        Insert: {
+          bid_amount: number
+          bidder_id: string
+          created_at?: string
+          id?: string
+          is_winning?: boolean | null
+          listing_id: string
+          status?: string | null
+        }
+        Update: {
+          bid_amount?: number
+          bidder_id?: string
+          created_at?: string
+          id?: string
+          is_winning?: boolean | null
+          listing_id?: string
+          status?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketplace_bids_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marketplace_favorites: {
+        Row: {
+          created_at: string
+          id: string
+          listing_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          listing_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          listing_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketplace_favorites_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marketplace_listings: {
+        Row: {
+          asset_id: string | null
+          auction_end_time: string | null
+          buy_now_price: number | null
+          category: string
+          created_at: string
+          current_bid: number | null
+          current_bidder_id: string | null
+          description: string | null
+          file_format: string | null
+          file_size_bytes: number | null
+          id: string
+          is_auction: boolean | null
+          is_featured: boolean | null
+          license_type: string | null
+          like_count: number | null
+          min_bid_increment: number | null
+          model_url: string | null
+          preview_urls: Json | null
+          price_coins: number
+          price_usd: number | null
+          sale_count: number | null
+          seller_id: string
+          status: string | null
+          subcategory: string | null
+          tags: string[] | null
+          thumbnail_url: string | null
+          title: string
+          updated_at: string
+          view_count: number | null
+          visibility: string | null
+        }
+        Insert: {
+          asset_id?: string | null
+          auction_end_time?: string | null
+          buy_now_price?: number | null
+          category?: string
+          created_at?: string
+          current_bid?: number | null
+          current_bidder_id?: string | null
+          description?: string | null
+          file_format?: string | null
+          file_size_bytes?: number | null
+          id?: string
+          is_auction?: boolean | null
+          is_featured?: boolean | null
+          license_type?: string | null
+          like_count?: number | null
+          min_bid_increment?: number | null
+          model_url?: string | null
+          preview_urls?: Json | null
+          price_coins?: number
+          price_usd?: number | null
+          sale_count?: number | null
+          seller_id: string
+          status?: string | null
+          subcategory?: string | null
+          tags?: string[] | null
+          thumbnail_url?: string | null
+          title: string
+          updated_at?: string
+          view_count?: number | null
+          visibility?: string | null
+        }
+        Update: {
+          asset_id?: string | null
+          auction_end_time?: string | null
+          buy_now_price?: number | null
+          category?: string
+          created_at?: string
+          current_bid?: number | null
+          current_bidder_id?: string | null
+          description?: string | null
+          file_format?: string | null
+          file_size_bytes?: number | null
+          id?: string
+          is_auction?: boolean | null
+          is_featured?: boolean | null
+          license_type?: string | null
+          like_count?: number | null
+          min_bid_increment?: number | null
+          model_url?: string | null
+          preview_urls?: Json | null
+          price_coins?: number
+          price_usd?: number | null
+          sale_count?: number | null
+          seller_id?: string
+          status?: string | null
+          subcategory?: string | null
+          tags?: string[] | null
+          thumbnail_url?: string | null
+          title?: string
+          updated_at?: string
+          view_count?: number | null
+          visibility?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketplace_listings_asset_id_fkey"
+            columns: ["asset_id"]
+            isOneToOne: false
+            referencedRelation: "assets_3d"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marketplace_purchases: {
+        Row: {
+          buyer_id: string
+          created_at: string
+          download_count: number | null
+          id: string
+          license_key: string | null
+          listing_id: string | null
+          max_downloads: number | null
+          platform_fee: number | null
+          price_paid: number
+          seller_id: string
+          seller_revenue: number
+          status: string | null
+          transaction_id: string | null
+        }
+        Insert: {
+          buyer_id: string
+          created_at?: string
+          download_count?: number | null
+          id?: string
+          license_key?: string | null
+          listing_id?: string | null
+          max_downloads?: number | null
+          platform_fee?: number | null
+          price_paid: number
+          seller_id: string
+          seller_revenue: number
+          status?: string | null
+          transaction_id?: string | null
+        }
+        Update: {
+          buyer_id?: string
+          created_at?: string
+          download_count?: number | null
+          id?: string
+          license_key?: string | null
+          listing_id?: string | null
+          max_downloads?: number | null
+          platform_fee?: number | null
+          price_paid?: number
+          seller_id?: string
+          seller_revenue?: number
+          status?: string | null
+          transaction_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketplace_purchases_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_listings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "marketplace_purchases_transaction_id_fkey"
+            columns: ["transaction_id"]
+            isOneToOne: false
+            referencedRelation: "transactions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marketplace_reviews: {
+        Row: {
+          created_at: string
+          helpful_count: number | null
+          id: string
+          listing_id: string
+          purchase_id: string
+          rating: number
+          response_at: string | null
+          response_text: string | null
+          review_text: string | null
+          reviewer_id: string
+          seller_id: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          helpful_count?: number | null
+          id?: string
+          listing_id: string
+          purchase_id: string
+          rating: number
+          response_at?: string | null
+          response_text?: string | null
+          review_text?: string | null
+          reviewer_id: string
+          seller_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          helpful_count?: number | null
+          id?: string
+          listing_id?: string
+          purchase_id?: string
+          rating?: number
+          response_at?: string | null
+          response_text?: string | null
+          review_text?: string | null
+          reviewer_id?: string
+          seller_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketplace_reviews_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_listings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "marketplace_reviews_purchase_id_fkey"
+            columns: ["purchase_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_purchases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       media_files: {
         Row: {
           created_at: string | null
@@ -1740,33 +2084,102 @@ export type Database = {
           },
         ]
       }
+      notification_preferences: {
+        Row: {
+          created_at: string
+          dm_notifications: boolean | null
+          email_enabled: boolean | null
+          gift_notifications: boolean | null
+          group_notifications: boolean | null
+          id: string
+          marketplace_notifications: boolean | null
+          mention_notifications: boolean | null
+          push_enabled: boolean | null
+          quiet_hours_end: string | null
+          quiet_hours_start: string | null
+          stream_notifications: boolean | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          dm_notifications?: boolean | null
+          email_enabled?: boolean | null
+          gift_notifications?: boolean | null
+          group_notifications?: boolean | null
+          id?: string
+          marketplace_notifications?: boolean | null
+          mention_notifications?: boolean | null
+          push_enabled?: boolean | null
+          quiet_hours_end?: string | null
+          quiet_hours_start?: string | null
+          stream_notifications?: boolean | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          dm_notifications?: boolean | null
+          email_enabled?: boolean | null
+          gift_notifications?: boolean | null
+          group_notifications?: boolean | null
+          id?: string
+          marketplace_notifications?: boolean | null
+          mention_notifications?: boolean | null
+          push_enabled?: boolean | null
+          quiet_hours_end?: string | null
+          quiet_hours_start?: string | null
+          stream_notifications?: boolean | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       notifications: {
         Row: {
+          action_url: string | null
+          category: string | null
           content: string | null
           created_at: string | null
           data: Json | null
+          expires_at: string | null
           id: string
+          image_url: string | null
           is_read: boolean | null
+          priority: string | null
+          read_at: string | null
           title: string
           type: string
           user_id: string
         }
         Insert: {
+          action_url?: string | null
+          category?: string | null
           content?: string | null
           created_at?: string | null
           data?: Json | null
+          expires_at?: string | null
           id?: string
+          image_url?: string | null
           is_read?: boolean | null
+          priority?: string | null
+          read_at?: string | null
           title: string
           type: string
           user_id: string
         }
         Update: {
+          action_url?: string | null
+          category?: string | null
           content?: string | null
           created_at?: string | null
           data?: Json | null
+          expires_at?: string | null
           id?: string
+          image_url?: string | null
           is_read?: boolean | null
+          priority?: string | null
+          read_at?: string | null
           title?: string
           type?: string
           user_id?: string
@@ -2593,6 +3006,24 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      create_notification: {
+        Args: {
+          p_action_url?: string
+          p_category?: string
+          p_content?: string
+          p_data?: Json
+          p_image_url?: string
+          p_priority?: string
+          p_title: string
+          p_type: string
+          p_user_id: string
+        }
+        Returns: string
+      }
+      get_unread_notification_count: {
+        Args: { p_user_id: string }
+        Returns: number
+      }
       log_event: {
         Args: {
           p_actor_id: string
@@ -2603,6 +3034,10 @@ export type Database = {
           p_payload: Json
         }
         Returns: string
+      }
+      mark_notifications_read: {
+        Args: { p_notification_ids: string[] }
+        Returns: undefined
       }
     }
     Enums: {
