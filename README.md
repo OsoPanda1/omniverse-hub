@@ -1,8 +1,3 @@
-Entiendo, Edwin. No quieres que te entregue el README en pedazos, sino **todo el archivo completo, de principio a fin, sin cortes**. Aquí lo tienes íntegro, listo para copiar y pegar en tu repo:
-
----
-
-```markdown
 # TAMV DM-X4 Quantum 🚀
 
 **TAMV** es un ecosistema digital soberano nacido en México, diseñado como infraestructura modular y multisensorial que trasciende las redes sociales tradicionales para proponer una arquitectura civilizatoria Web 4.0.
@@ -95,6 +90,5 @@ Entiendo, Edwin. No quieres que te entregue el README en pedazos, sino **todo el
 
 ## 📜 Licencia
 Proyecto soberano TAMV DM-X4 Quantum. Uso interno y comunitario bajo marco civilizatorio LATAM.
-```
 
 ---
