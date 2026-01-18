@@ -15,7 +15,7 @@ export interface SloTarget {
   federate: FederateId;
   sloName: string;
   objectiveAvailability: number; // ej: 0.999
-  objectiveLatencyP95Seconds: number; // ej: 0.5
+  objectiveLatencyP95Seconds: number; // ej: 0.3
   windowMinutes: number; // ej: 60
 }
 
@@ -24,7 +24,7 @@ export interface SloSample {
   federate: FederateId;
   success: boolean;
   latencySeconds: number;
-  timestamp: number; // ms epoch
+  timestamp: number; // epoch ms
 }
 
 export interface SloStatus {
@@ -38,6 +38,8 @@ export interface SloStatus {
   errorBudgetRemaining: number;
   warning: boolean;
   critical: boolean;
+  burnRateShort: number;
+  burnRateLong: number;
 }
 
 export class SloMonitor {
@@ -50,25 +52,23 @@ export class SloMonitor {
     this.logger = logger;
   }
 
-  /**
-   * Registra una muestra de SLO (por ejemplo, una request o una operación).
-   */
   recordSample(sample: Omit<SloSample, "timestamp"> & { timestamp?: number }) {
     const ts = sample.timestamp ?? performance.timeOrigin + performance.now();
-    this.samples.push({
-      ...sample,
-      timestamp: ts,
-    });
+    this.samples.push({ ...sample, timestamp: ts });
   }
 
-  /**
-   * Calcula el estado de SLOs para todas las combinaciones service+federate.
-   */
-  evaluateAll(): SloStatus[] {
+  evaluateAll(
+    shortWindowMinutes = 5,
+    longWindowMinutes = 60,
+  ): SloStatus[] {
     const now = performance.timeOrigin + performance.now();
-    // Limpieza básica: descartamos muestras más viejas que la ventana máxima
-    const maxWindowMinutes = Math.max(...this.targets.map((t) => t.windowMinutes));
+
+    const maxWindowMinutes = Math.max(
+      ...this.targets.map((t) => t.windowMinutes),
+      longWindowMinutes,
+    );
     const cutoff = now - maxWindowMinutes * 60_000;
+
     while (this.samples.length > 0 && this.samples[0].timestamp < cutoff) {
       this.samples.shift();
     }
@@ -76,12 +76,28 @@ export class SloMonitor {
     const statuses: SloStatus[] = [];
 
     for (const target of this.targets) {
-      const targetCutoff = now - target.windowMinutes * 60_000;
+      const windowCutoff = now - target.windowMinutes * 60_000;
       const windowSamples = this.samples.filter(
         (s) =>
           s.service === target.service &&
           s.federate === target.federate &&
-          s.timestamp >= targetCutoff,
+          s.timestamp >= windowCutoff,
+      );
+
+      const shortCutoff = now - shortWindowMinutes * 60_000;
+      const longCutoff = now - longWindowMinutes * 60_000;
+
+      const shortSamples = this.samples.filter(
+        (s) =>
+          s.service === target.service &&
+          s.federate === target.federate &&
+          s.timestamp >= shortCutoff,
+      );
+      const longSamples = this.samples.filter(
+        (s) =>
+          s.service === target.service &&
+          s.federate === target.federate &&
+          s.timestamp >= longCutoff,
       );
 
       if (windowSamples.length === 0) {
@@ -96,6 +112,8 @@ export class SloMonitor {
           errorBudgetRemaining: 1,
           warning: false,
           critical: false,
+          burnRateShort: 0,
+          burnRateLong: 0,
         });
         continue;
       }
@@ -103,7 +121,9 @@ export class SloMonitor {
       const successCount = windowSamples.filter((s) => s.success).length;
       const availability = successCount / windowSamples.length;
 
-      const latencies = windowSamples.map((s) => s.latencySeconds).sort((a, b) => a - b);
+      const latencies = windowSamples
+        .map((s) => s.latencySeconds)
+        .sort((a, b) => a - b);
       const p95 = percentile(latencies, 0.95);
       const p99 = percentile(latencies, 0.99);
 
@@ -112,8 +132,32 @@ export class SloMonitor {
       const errorBudgetRemaining =
         errorBudget <= 0 ? 0 : Math.max(0, 1 - errorRate / errorBudget);
 
-      const warning = errorBudgetRemaining <= 0.25 || p95 > target.objectiveLatencyP95Seconds;
-      const critical = errorBudgetRemaining <= 0.1 || p99 > target.objectiveLatencyP95Seconds * 1.5;
+      const shortErrorRate =
+        shortSamples.length === 0
+          ? 0
+          : 1 -
+            shortSamples.filter((s) => s.success).length / shortSamples.length;
+      const longErrorRate =
+        longSamples.length === 0
+          ? 0
+          : 1 -
+            longSamples.filter((s) => s.success).length / longSamples.length;
+
+      const burnRateShort =
+        errorBudget <= 0 ? 0 : shortErrorRate / errorBudget || 0;
+      const burnRateLong =
+        errorBudget <= 0 ? 0 : longErrorRate / errorBudget || 0;
+
+      const warning =
+        errorBudgetRemaining <= 0.3 ||
+        p95 > target.objectiveLatencyP95Seconds ||
+        burnRateShort > 2;
+
+      const critical =
+        errorBudgetRemaining <= 0.1 ||
+        p99 > target.objectiveLatencyP95Seconds * 1.5 ||
+        burnRateShort > 4 ||
+        burnRateLong > 1;
 
       const status: SloStatus = {
         service: target.service,
@@ -126,6 +170,8 @@ export class SloMonitor {
         errorBudgetRemaining,
         warning,
         critical,
+        burnRateShort,
+        burnRateLong,
       };
 
       statuses.push(status);
@@ -145,6 +191,8 @@ export class SloMonitor {
         p95: Number(s.p95.toFixed(4)),
         p99: Number(s.p99.toFixed(4)),
         errorBudgetRemaining: Number((s.errorBudgetRemaining * 100).toFixed(1)),
+        burnRateShort: Number(s.burnRateShort.toFixed(2)),
+        burnRateLong: Number(s.burnRateLong.toFixed(2)),
         warning: s.warning,
         critical: s.critical,
       });
